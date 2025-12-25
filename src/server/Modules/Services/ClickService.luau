@@ -26,9 +26,9 @@ local isInitialized = false
 
 local clickHistory: { [Player]: { timestamps: { number }, lastWarning: number } } = {}
 
-local RATE_LIMIT_WINDOW = 1.0
+local RATE_LIMIT_WINDOW = Config.RateLimits.RateLimitWindow
 local MAX_CLICKS_PER_WINDOW = Config.RateLimits.MaxClicksPerSecond
-local WARNING_COOLDOWN = 5.0
+local WARNING_COOLDOWN = Config.RateLimits.WarningCooldown
 
 --------------------------------------------------------------------------------
 -- PRIVATE: Clean up old timestamps from click history

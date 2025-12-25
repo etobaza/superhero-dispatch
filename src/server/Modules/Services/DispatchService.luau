@@ -1,7 +1,7 @@
 --!nonstrict
 --[[
 	DispatchService.luau
-	Manages dispatch jobs (timed missions that award credits/shards/cards).
+	Manages dispatch jobs.
 ]]
 
 local HttpService = game:GetService("HttpService")
@@ -80,12 +80,7 @@ local function calculateRewards(
 	end
 
 	if math.random() < job.CardDropChance then
-		local rarity = Config.RollRarity({
-			Common = 60,
-			Rare = 30,
-			Epic = 9,
-			Legendary = 1,
-		})
+		local rarity = Config.RollRarity(Config.DispatchDropTable)
 		rewards.cardId = Config.RollCardFromRarity(rarity)
 	end
 
@@ -176,15 +171,12 @@ local function recoverDispatches(player: Player, data: Types.PlayerData)
 
 	for dispatchId, dispatch in data.ActiveDispatches do
 		if dispatch.EndTime <= now then
-			-- Dispatch already completed while offline
 			table.insert(completedIds, dispatchId)
 		else
-			-- Schedule remaining time
 			scheduleCompletion(player, dispatchId, dispatch.EndTime)
 		end
 	end
 
-	-- Complete that finished while offline
 	for _, dispatchId in completedIds do
 		completeDispatch(player, dispatchId)
 	end

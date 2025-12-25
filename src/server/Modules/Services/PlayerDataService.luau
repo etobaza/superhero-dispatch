@@ -228,9 +228,6 @@ function PlayerDataService:Start()
 	Players.PlayerAdded:Connect(function(player)
 		task.spawn(loadPlayer, player)
 	end)
-	Players.PlayerAdded:Connect(function(player)
-		task.spawn(loadPlayer, player)
-	end)
 
 	Players.PlayerRemoving:Connect(unloadPlayer)
 
