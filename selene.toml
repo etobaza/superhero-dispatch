@@ -1,0 +1,15 @@
+# Selene configuration for Roblox project
+# For more information, see https://kampfkarren.github.io/selene/
+
+std = "roblox"
+
+exclude = [
+    "**/Vendor/**",
+    "Packages/**",
+    "src/server/Vendor/**",
+    "src/server/Vendor/*",
+]
+
+[lints]
+unused_variable = "allow"
+empty_loop = "allow"

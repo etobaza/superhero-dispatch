@@ -1,0 +1,12 @@
+# Project place file
+/case game.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+# Wally packages 
+/Packages/
+/ServerPackages/
+/DevPackages/
+wally.lock
